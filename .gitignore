@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Run logs and ad-hoc result files (not tracked)
+*.log
+*.json
+
+# ...but the battery result JSONs are kept as evidence
+!r3xof_v4_13_tests.json
+!r3xof_v4_tests.json
+!hardware/heron_chi_results_ibm_fez_2026-12-01_0246.json
