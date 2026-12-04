@@ -1,0 +1,10 @@
+name = "r3xof-lean"
+version = "0.1.0"
+defaultTargets = ["r3xof-lean"]
+
+[[lean_lib]]
+name = "R3xofLean"
+
+[[lean_exe]]
+name = "r3xof-lean"
+root = "Main"
