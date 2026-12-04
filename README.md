@@ -65,6 +65,7 @@ TEST_VECTORS.md             test vectors, extracted from the reports
 reports/                    the four version integrity reports (v2, v3, v4, v4.13)
 hardware/                   the real ibm_fez chi run + MMD synthesis
 experimental/               the fast byte-to-trit encoder (NOT adopted — see below)
+lean/                       Lean 4 formalization of the chi S-box (permutation, DDT, LAT, degree)
 ```
 
 ## Running it
@@ -90,6 +91,27 @@ keyed_digest_hex(b"key", b"message", "test")
 
 Hex is the canonical digest display; T/0/1 (T = -1) is the native
 view for debugging.
+
+## Formal verification (Lean)
+
+The chi S-box (x ↦ x¹⁷ over GF(27)) is formally proved in Lean 4
+in `lean/` — core Lean only, no Mathlib, toolchain Lean 4.36.0.
+`lake build` passes (20/20 jobs); every proof is kernel `decide`,
+zero `sorry`, zero `native_decide`, and `#print axioms` for each
+headline theorem shows `[propext, Quot.sound]` only.
+
+- **Permutation** (`chi_permutation`) — the chi is a bijection of GF(27).
+- **DDT max 3/27** (`ddt_le_three`, tight) — differentially 3-uniform.
+- **LAT max 1/3** (`lat_le`, tight) — max linear correlation 1/3.
+- **Algebraic degree 5** (`chi_degree_five`) — each output trit equals
+  its canonical polynomial on all 27 inputs, degree 5 attained.
+
+The GF(27) field model itself (GF(3)[t]/(t³+2t+1), digit-triple
+encoding) was already formalized in Lean by jpascher in
+T0-Time-Mass-Duality; the S-box layer and the DDT/LAT/degree proofs
+are new here. `lean/lat_degree_check_2026-12-03.py` is the Python
+ground-truth computation the formalization was checked against
+before proving.
 
 ## How to attack this
 
