@@ -1,1 +1,4 @@
-def hello := "world"
+-- r3XOF chi S-box formalization: the GF(27) field, the x¹⁷ S-box,
+-- and its differential, linear, and algebraic properties.
+-- (A lone `/-- -/` doc comment is not a valid module on its own,
+-- so this header is a plain comment.)
